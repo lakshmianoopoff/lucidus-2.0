@@ -1,0 +1,132 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { ContactsContent, SiteConfig } from '@/lib/types';
+
+interface Props {
+  site: SiteConfig;
+  contacts: ContactsContent;
+}
+
+const { site, contacts } = Astro.props;
+const activeSocials = site.socials.filter((s) => Boolean(s.url));
+---
+
+<footer class="relative border-t border-line bg-abyss/80">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric/45 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-shell py-14 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <!-- Identity column -->
+      <div class="space-y-5 lg:col-span-5">
+        <a href="/" class="inline-flex items-center gap-3">
+          <span
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line-blue bg-midnight shadow-[0_0_24px_rgba(31,107,255,0.2)]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 24 24" class="h-4.5 w-4.5 text-electric-bright" fill="currentColor">
+              <path d="M12 1.5c.6 5.2 2.4 8.2 7.5 10.5-5.1 2.3-6.9 5.3-7.5 10.5-.6-5.2-2.4-8.2-7.5-10.5 5.1-2.3 6.9-5.3 7.5-10.5Z" />
+            </svg>
+          </span>
+          <span class="font-display text-lg font-semibold uppercase tracking-[0.2em] text-silver-bright">
+            Lucidus <span class="text-bronze-bright">2.O</span>
+          </span>
+        </a>
+
+        <p class="max-w-md text-sm leading-relaxed text-silver-muted">
+          {site.subtitle} &middot; {site.eventDateDisplay}
+        </p>
+
+        <div class="space-y-1.5 text-sm text-silver-muted">
+          <p class="font-medium text-silver">{site.institution}</p>
+          <p>{site.department}</p>
+          <p class="text-bronze-bright">{site.associationLabel}</p>
+        </div>
+      </div>
+
+      <!-- Navigation column -->
+      <div class="lg:col-span-3">
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-silver-dim">
+          Navigate
+        </h2>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+          {[...site.nav, { label: 'Guidelines', href: '/guidelines' }, site.contactCta].map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-silver-muted transition-colors hover:text-silver-bright"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact & Socials column -->
+      <div class="space-y-4 lg:col-span-4">
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-silver-dim">
+          Contact &amp; Updates
+        </h2>
+        <div class="space-y-2.5 text-sm text-silver-muted">
+          <div class="flex items-start gap-2.5">
+            <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-electric-bright" />
+            {contacts.officialEmail ? (
+              <a
+                href={`mailto:${contacts.officialEmail}`}
+                class="hover:text-silver-bright transition-colors"
+              >
+                {contacts.officialEmail}
+              </a>
+            ) : (
+              <span class="text-silver-dim">Official email — coming soon</span>
+            )}
+          </div>
+          <div class="flex items-start gap-2.5">
+            <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-electric-bright" />
+            {contacts.officialPhones.length > 0 ? (
+              <div class="flex flex-col gap-1">
+                {contacts.officialPhones.map((phone) => (
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} class="hover:text-silver-bright">
+                    {phone}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <span class="text-silver-dim">Coordinator numbers — coming soon</span>
+            )}
+          </div>
+        </div>
+
+        <div class="pt-2">
+          {activeSocials.length > 0 ? (
+            <div class="flex flex-wrap gap-2">
+              {activeSocials.map((social) => (
+                <a
+                  href={social.url!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 rounded-full border border-line bg-midnight px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-silver-muted transition-colors hover:border-electric-bright/60 hover:text-silver-bright"
+                >
+                  <span>{social.label}</span>
+                  <Icon name="arrow-up-right" class="h-3 w-3" />
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-silver-dim">
+              Official social links — coming soon
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-xs text-silver-dim sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {site.copyrightYear} {site.name} &mdash; {site.institution}</p>
+      <p class="font-mono uppercase tracking-[0.12em]">{site.tagline}</p>
+    </div>
+  </div>
+</footer>

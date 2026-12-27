@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: 'blue' | 'bronze' | 'neutral';
+  class?: string;
+}
+
+const { variant = 'neutral', class: className = '' } = Astro.props;
+
+const styles = {
+  neutral: 'border-line bg-midnight/70 text-silver-muted',
+  blue: 'border-line-blue bg-electric/10 text-electric-bright',
+  bronze: 'border-line-bronze bg-bronze/10 text-bronze-bright',
+};
+---
+
+<span
+  class={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.12em] ${styles[variant]} ${className}`}
+>
+  <slot />
+</span>

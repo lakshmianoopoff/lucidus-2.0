@@ -1,0 +1,35 @@
+{
+  "name": "Lucidus 2.O",
+  "wordmark": "LUCIDUS",
+  "editionLabel": "2.O",
+  "tagline": "The Next Chapter",
+  "subtitle": "National Level Management Fest",
+  "eventDateDisplay": "29 January 2027",
+  "eventDateISO": "2027-01-29T00:00:00+05:30",
+  "eventStartTimeConfirmed": false,
+  "venue": null,
+  "institution": "Christ College of Engineering (Autonomous), Irinjalakuda",
+  "institutionShort": "CCE (Autonomous), Irinjalakuda",
+  "department": "Department of Business Administration",
+  "association": "DECA",
+  "associationLabel": "In association with DECA",
+  "registrationDeadline": null,
+  "brochureUrl": null,
+  "copyrightYear": 2027,
+  "siteUrl": null,
+  "nav": [
+    { "label": "Home", "href": "/" },
+    { "label": "About", "href": "/about" },
+    { "label": "Our Legacy", "href": "/legacy" },
+    { "label": "Events", "href": "/events" },
+    { "label": "Schedule", "href": "/schedule" },
+    { "label": "Gallery", "href": "/gallery" },
+    { "label": "Sponsors", "href": "/sponsors" }
+  ],
+  "contactCta": { "label": "Contact", "href": "/contact" },
+  "socials": [
+    { "platform": "instagram", "label": "Instagram", "url": null },
+    { "platform": "linkedin", "label": "LinkedIn", "url": null },
+    { "platform": "youtube", "label": "YouTube", "url": null }
+  ]
+}

@@ -1,0 +1,105 @@
+---
+interface Props {
+  targetISO: string;
+  startTimeConfirmed?: boolean;
+  dateDisplay: string;
+}
+
+const { targetISO, startTimeConfirmed = false, dateDisplay } = Astro.props;
+---
+
+<div
+  class="w-full"
+  data-countdown
+  data-target-iso={targetISO}
+  role="timer"
+  aria-live="off"
+  aria-label={`Countdown to ${dateDisplay}`}
+>
+  <div class="grid grid-cols-4 gap-2 sm:gap-3">
+    {[
+      { key: 'days', label: 'Days' },
+      { key: 'hours', label: 'Hours' },
+      { key: 'minutes', label: 'Mins' },
+      { key: 'seconds', label: 'Secs' },
+    ].map((unit) => (
+      <div class="panel rounded-xl px-2.5 py-3 text-center sm:rounded-2xl sm:px-4 sm:py-3.5">
+        <div
+          data-unit={unit.key}
+          class="font-display text-2xl font-semibold leading-none tracking-[-0.03em] text-silver-bright tabular-nums sm:text-3xl lg:text-[2rem]"
+        >
+          --
+        </div>
+        <div class="mt-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-silver-dim sm:text-[11px]">
+          {unit.label}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <p
+    data-countdown-note
+    class="mt-2.5 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.11em] text-silver-dim sm:text-[11px]"
+  >
+    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-bronze" aria-hidden="true"></span>
+    <span>
+      {startTimeConfirmed
+        ? `${dateDisplay} · IST`
+        : `${dateDisplay} · IST — start time to be confirmed`}
+    </span>
+  </p>
+</div>
+
+<script>
+  function initCountdowns() {
+    const roots = document.querySelectorAll<HTMLElement>('[data-countdown]');
+    roots.forEach((root) => {
+      const targetStr = root.dataset.targetIso;
+      if (!targetStr) return;
+
+      const targetMs = new Date(targetStr).getTime();
+      if (Number.isNaN(targetMs)) return;
+
+      const daysEl = root.querySelector<HTMLElement>('[data-unit="days"]');
+      const hoursEl = root.querySelector<HTMLElement>('[data-unit="hours"]');
+      const minsEl = root.querySelector<HTMLElement>('[data-unit="minutes"]');
+      const secsEl = root.querySelector<HTMLElement>('[data-unit="seconds"]');
+      const noteEl = root.querySelector<HTMLElement>('[data-countdown-note] span:last-child');
+
+      const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
+
+      const update = () => {
+        const diff = targetMs - Date.now();
+        if (diff <= 0) {
+          if (daysEl) daysEl.textContent = '00';
+          if (hoursEl) hoursEl.textContent = '00';
+          if (minsEl) minsEl.textContent = '00';
+          if (secsEl) secsEl.textContent = '00';
+          if (noteEl) noteEl.textContent = 'Lucidus 2.O is live';
+          return false;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = pad(hours);
+        if (minsEl) minsEl.textContent = pad(minutes);
+        if (secsEl) secsEl.textContent = pad(seconds);
+        return true;
+      };
+
+      const shouldTick = update();
+      if (shouldTick) {
+        const timer = window.setInterval(() => {
+          if (!update()) window.clearInterval(timer);
+        }, 1000);
+      }
+    });
+  }
+
+  initCountdowns();
+</script>

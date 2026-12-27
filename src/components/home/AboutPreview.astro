@@ -1,0 +1,100 @@
+---
+import Button from '@/components/ui/Button.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { AboutContent, SiteConfig } from '@/lib/types';
+
+interface Props {
+  site: SiteConfig;
+  about: AboutContent;
+}
+
+const { site, about } = Astro.props;
+
+const pillars = [
+  {
+    index: '01',
+    title: site.name,
+    subtitle: site.subtitle,
+    body: about.intro || 'The official overview, theme, and objectives of Lucidus 2.O are being finalised.',
+    href: '/about#lucidus',
+  },
+  {
+    index: '02',
+    title: 'Organising Department',
+    subtitle: site.department,
+    body: `Hosted at ${site.institution}. Full department profile coming soon.`,
+    href: '/about#institution',
+  },
+  {
+    index: '03',
+    title: `Association with ${site.association}`,
+    subtitle: 'Official Association Partner',
+    body: `Official introduction to ${site.association} and its collaboration with Lucidus 2.O will be updated shortly.`,
+    href: '/about#deca',
+  },
+];
+---
+
+<section class="relative overflow-hidden section-y">
+  <div
+    class="pointer-events-none absolute -left-32 top-1/3 h-80 w-80 rounded-full bg-electric/10 blur-[120px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-shell">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end" data-reveal>
+      <SectionHeader
+        eyebrow="About the Fest"
+        heading="Where management meets"
+        accent="clarity."
+        description={
+          about.intro ||
+          `${site.name} is the upcoming edition of the ${site.subtitle}, presented by the ${site.department}, ${site.institution}, ${site.associationLabel}.`
+        }
+      />
+      <div class="shrink-0">
+        <Button href="/about" variant="ghost">
+          More About Lucidus
+        </Button>
+      </div>
+    </div>
+
+    <!-- Numbered architectural cards (layout inspired by Profico reference, dark navy palette) -->
+    <div
+      data-reveal-group
+      class="mt-12 grid gap-4 sm:gap-5 md:grid-cols-3"
+    >
+      {pillars.map((pillar) => (
+        <a
+          href={pillar.href}
+          data-reveal-item
+          class="panel panel-interactive group relative flex min-h-[230px] flex-col justify-between overflow-hidden rounded-2xl p-6 sm:p-7"
+        >
+          <div class="space-y-2.5">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-bronze-bright">
+              {pillar.subtitle}
+            </p>
+            <h3 class="text-xl font-semibold leading-snug tracking-tight text-silver-bright group-hover:text-white">
+              {pillar.title}
+            </h3>
+            <p class="text-sm leading-relaxed text-silver-muted">
+              {pillar.body}
+            </p>
+          </div>
+
+          <div class="mt-8 flex items-end justify-between">
+            <span class="font-mono text-xs uppercase tracking-[0.14em] text-electric-bright transition-colors group-hover:text-bronze-bright">
+              Read section &rarr;
+            </span>
+            <span
+              class="font-display text-4xl font-semibold leading-none tracking-[-0.04em] text-white/[0.08] tabular-nums transition-colors group-hover:text-electric/25"
+              aria-hidden="true"
+            >
+              {pillar.index}
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'bronze' | 'ghost' | 'silver';
+  size?: 'sm' | 'md' | 'lg';
+  external?: boolean;
+  disabled?: boolean;
+  icon?: boolean;
+  class?: string;
+  type?: 'button' | 'submit';
+  id?: string;
+}
+
+const {
+  href,
+  variant = 'primary',
+  size = 'md',
+  external = false,
+  disabled = false,
+  icon = true,
+  class: className = '',
+  type = 'button',
+  id,
+} = Astro.props;
+
+const base =
+  'group inline-flex items-center justify-between gap-3 rounded-full font-display font-medium tracking-[-0.01em] whitespace-nowrap transition-all duration-300 ease-out';
+
+const sizes = {
+  sm: icon ? 'pl-4 pr-1.5 py-1.5 text-xs' : 'px-4 py-2 text-xs',
+  md: icon ? 'pl-6 pr-2 py-2 text-sm' : 'px-6 py-3 text-sm',
+  lg: icon ? 'pl-7 pr-2.5 py-2.5 text-sm sm:text-base' : 'px-8 py-3.5 text-sm sm:text-base',
+};
+
+const variants = {
+  primary:
+    'bg-electric text-white border border-electric-bright/40 shadow-[0_8px_28px_rgba(31,107,255,0.28)] hover:bg-electric-bright hover:text-void hover:shadow-[0_10px_34px_rgba(77,148,255,0.4)]',
+  silver:
+    'bg-silver-bright text-void border border-white/60 hover:bg-white shadow-[0_8px_28px_rgba(232,238,247,0.14)]',
+  bronze:
+    'bg-bronze text-void border border-bronze-bright/60 shadow-[0_8px_26px_rgba(212,135,66,0.22)] hover:bg-bronze-bright',
+  ghost:
+    'bg-midnight/70 text-silver-bright border border-line-strong backdrop-blur-md hover:border-electric-bright/60 hover:bg-slate-surface/90',
+};
+
+const iconCircleVariants = {
+  primary: 'bg-white text-void group-hover:bg-void group-hover:text-white',
+  silver: 'bg-void text-silver-bright group-hover:bg-electric group-hover:text-white',
+  bronze: 'bg-void text-bronze-bright group-hover:translate-x-0.5',
+  ghost: 'bg-white/10 text-silver-bright group-hover:bg-electric group-hover:text-white',
+};
+
+const circleSize = {
+  sm: 'h-6 w-6',
+  md: 'h-8 w-8',
+  lg: 'h-9 w-9',
+};
+
+const classes = [
+  base,
+  sizes[size],
+  disabled
+    ? 'bg-midnight/50 text-silver-dim border border-line cursor-not-allowed'
+    : variants[variant],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href && !disabled ? (
+  <a
+    id={id}
+    href={href}
+    class={classes}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
+  >
+    <span><slot /></span>
+    {icon && (
+      <span
+        class={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-300 ${circleSize[size]} ${iconCircleVariants[variant]}`}
+      >
+        <Icon
+          name="arrow-up-right"
+          class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          strokeWidth={2}
+        />
+      </span>
+    )}
+  </a>
+) : (
+  <button id={id} type={type} class={classes} disabled={disabled}>
+    <span><slot /></span>
+    {icon && (
+      <span
+        class={`inline-flex shrink-0 items-center justify-center rounded-full transition-all duration-300 ${circleSize[size]} ${
+          disabled ? 'bg-white/5 text-silver-dim' : iconCircleVariants[variant]
+        }`}
+      >
+        <Icon name="arrow-up-right" class="h-3.5 w-3.5" strokeWidth={2} />
+      </span>
+    )}
+  </button>
+)}

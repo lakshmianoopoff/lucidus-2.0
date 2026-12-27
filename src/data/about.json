@@ -1,0 +1,26 @@
+{
+  "intro": null,
+  "concept": null,
+  "vision": null,
+  "objectives": [],
+  "sections": [
+    {
+      "id": "lucidus",
+      "title": "About Lucidus 2.O",
+      "summary": "National Level Management Fest",
+      "body": []
+    },
+    {
+      "id": "institution",
+      "title": "Christ College of Engineering (Autonomous), Irinjalakuda",
+      "summary": "Department of Business Administration",
+      "body": []
+    },
+    {
+      "id": "deca",
+      "title": "In Association with DECA",
+      "summary": null,
+      "body": []
+    }
+  ]
+}

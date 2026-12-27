@@ -1,0 +1,61 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { SiteConfig } from '@/lib/types';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+---
+
+<section class="relative overflow-hidden border-t border-line section-y">
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_65%_75%_at_50%_100%,rgba(31,107,255,0.18),transparent_70%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-shell">
+    <div
+      data-reveal
+      class="panel relative overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
+    >
+      <div
+        class="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-bronze/60 to-transparent"
+        aria-hidden="true"
+      ></div>
+
+      <div class="eyebrow-pill mx-auto">
+        <span class="h-1.5 w-1.5 rounded-full bg-bronze" aria-hidden="true"></span>
+        <span>{site.eventDateDisplay}</span>
+      </div>
+
+      <h2 class="mx-auto mt-5 max-w-2xl text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-silver-bright sm:text-4xl lg:text-5xl">
+        Prepare for <span class="text-bronze-bright">the next chapter.</span>
+      </h2>
+
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-silver-muted sm:text-base">
+        Review participation guidelines, check the 2027 schedule, and download the official
+        {site.name} brochure as soon as it is released.
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        {site.brochureUrl ? (
+          <Button href={site.brochureUrl} variant="bronze" size="lg" external>
+            Download Brochure
+          </Button>
+        ) : (
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-dashed border-line-bronze bg-midnight/60 px-6 py-3 font-display text-sm font-medium text-silver-muted">
+            <Icon name="download" class="h-4 w-4 text-bronze-bright" />
+            <span>Official Brochure &mdash; Coming Soon</span>
+          </span>
+        )}
+
+        <Button href="/guidelines" variant="ghost" size="lg">
+          View Guidelines
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,114 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import Button from '@/components/ui/Button.astro';
+import ComingSoon from '@/components/ui/ComingSoon.astro';
+import Icon from '@/components/ui/Icon.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import type { FestEvent } from '@/lib/types';
+
+interface Props {
+  events: FestEvent[];
+  totalCount: number;
+}
+
+const { events, totalCount } = Astro.props;
+---
+
+<section
+  id="events-preview"
+  class="relative border-t border-line bg-abyss/55 section-y"
+>
+  <div class="container-shell">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end" data-reveal>
+      <SectionHeader
+        eyebrow="Competitions & Events"
+        heading="The official"
+        accent="lineup."
+        description="Each event features its own dedicated brief with eligibility, rules, prize details, coordinator contacts, and a direct Google Form registration link."
+      />
+      <div class="shrink-0">
+        <Button href="/events" variant="primary">
+          {totalCount > 0 ? `View All ${totalCount} Events` : 'Explore Events Page'}
+        </Button>
+      </div>
+    </div>
+
+    {events.length > 0 ? (
+      <div
+        data-reveal-group
+        class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {events.map((event, idx) => (
+          <a
+            href={`/events/${event.slug}`}
+            data-reveal-item
+            class="panel panel-interactive group flex flex-col justify-between rounded-2xl p-6"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <Badge variant="blue">{event.category}</Badge>
+                <span class="font-mono text-xs text-silver-dim tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+              </div>
+
+              <h3 class="mt-5 text-xl font-semibold tracking-tight text-silver-bright transition-colors group-hover:text-white">
+                {event.name}
+              </h3>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-silver-muted">
+                {event.shortDescription || 'Full event brief available on the event page.'}
+              </p>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs text-silver-muted">
+              <div class="flex items-center gap-3">
+                {event.teamSize && <span>Team: {event.teamSize}</span>}
+                {event.prizePool && (
+                  <span class="text-bronze-bright">Pool: {event.prizePool}</span>
+                )}
+                {!event.teamSize && !event.prizePool && (
+                  <span class="text-silver-dim">Details inside</span>
+                )}
+              </div>
+              <Icon
+                name="arrow-up-right"
+                class="h-4 w-4 text-electric-bright transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </div>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <div class="mt-12 space-y-6" data-reveal>
+        <ComingSoon
+          label="2027 Lineup"
+          title="Event lineup coming soon"
+          message="Confirmed Lucidus 2.O competitions, rules, team sizes, registration fees, prize pools, and individual Google Form links will be published here once announced by the organising committee."
+        />
+
+        <!-- Clean architectural preview slots indicating structure without fake facts -->
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {['01', '02', '03'].map((num) => (
+            <div class="flex flex-col justify-between rounded-2xl border border-dashed border-line-strong bg-midnight/35 p-6">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-silver-dim">
+                  Event Slot
+                </span>
+                <span class="font-mono text-xs text-silver-dim tabular-nums">{num}</span>
+              </div>
+              <div class="mt-8 space-y-1.5">
+                <p class="font-display text-lg font-medium text-silver-muted">
+                  To be announced
+                </p>
+                <p class="text-xs text-silver-dim">
+                  Dedicated page &amp; registration link upon confirmation
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

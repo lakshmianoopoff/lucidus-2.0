@@ -1,0 +1,54 @@
+{
+  "registrationDeadline": null,
+  "paymentInstructions": [],
+  "sections": [
+    {
+      "id": "general",
+      "title": "General Participation Guidelines",
+      "summary": null,
+      "items": []
+    },
+    {
+      "id": "registration",
+      "title": "Registration Procedure",
+      "summary": "Each event uses its own dedicated Google Form link.",
+      "items": []
+    },
+    {
+      "id": "payment",
+      "title": "Payment Instructions",
+      "summary": null,
+      "items": []
+    },
+    {
+      "id": "reporting",
+      "title": "Reporting Time",
+      "summary": null,
+      "items": []
+    },
+    {
+      "id": "eligibility",
+      "title": "Eligibility Criteria",
+      "summary": null,
+      "items": []
+    },
+    {
+      "id": "event-rules",
+      "title": "Event-Specific Rules",
+      "summary": "Detailed rules will be published on each individual event page.",
+      "items": []
+    },
+    {
+      "id": "refund",
+      "title": "Cancellation & Refund Policy",
+      "summary": null,
+      "items": []
+    },
+    {
+      "id": "certificates",
+      "title": "Certificates",
+      "summary": null,
+      "items": []
+    }
+  ]
+}
